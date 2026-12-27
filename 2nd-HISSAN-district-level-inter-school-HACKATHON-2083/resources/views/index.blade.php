@@ -25,7 +25,7 @@
       </a>
       <div class="nav-links" id="navLinks">
         <a href="#home">Home</a><a href="#mapSection">Live Map</a><a href="#services">Services</a>
-        <a href="#innovation">Innovation</a><a href="#citizen">Citizen Portal</a><a href="#about">About</a>
+        <a href="#innovation">Innovation</a><a href="#citizen">Citizen Portal</a><a href="#about">About</a><a href="#adminPortal" data-open-admin>Admin Portal</a>
       </div>
       <div class="nav-actions">
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme" title="Switch theme">☀</button>
@@ -183,6 +183,35 @@
         <button class="btn" type="submit">Save report <span aria-hidden="true">→</span></button>
         <p class="privacy-note">Demo only: reports are stored in this browser's local storage. They are not sent to a government office or server.</p>
       </form>
+    </div>
+  </div>
+
+  <!-- Admin portal: front-end demonstration only -->
+  <div class="modal admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-box admin-box">
+      <div class="modal-head"><div><div class="eyebrow">SmartSewa control centre</div><h2 id="adminModalTitle">Administrator portal</h2><p class="muted admin-subtitle" id="adminSubtitle">Sign in to manage citizen reports.</p></div><button class="close-btn" type="button" data-close-modal="adminModal" aria-label="Close dialog">×</button></div>
+      <form id="adminLoginForm" class="admin-login">
+        <label for="adminUsername">Username</label><input class="field" id="adminUsername" autocomplete="username" required placeholder="Admin username">
+        <label for="adminPassword">Password</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" required placeholder="Admin password">
+        <button class="btn" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        <p class="privacy-note"><strong>Demo login:</strong> Admin / Admin. After signing in, the dashboard automatically displays submitted reports saved in this browser. This front-end demonstration is not secure authentication.</p>
+      </form>
+      <section id="adminDashboard" class="admin-dashboard" hidden>
+        <div class="admin-toolbar"><span class="admin-session"><span class="live-dot"></span> Administrator session active</span><button class="btn secondary small" id="adminLogoutBtn" type="button">Log out</button></div>
+        <div class="admin-stats">
+          <article class="admin-stat"><span>Total reports</span><strong id="adminTotal">0</strong><small>All submissions</small></article>
+          <article class="admin-stat"><span>Received</span><strong id="adminReceived">0</strong><small>Awaiting review</small></article>
+          <article class="admin-stat"><span>In review</span><strong id="adminReview">0</strong><small>Being handled</small></article>
+          <article class="admin-stat"><span>Resolved</span><strong id="adminResolved">0</strong><small>Completed</small></article>
+        </div>
+        <div class="admin-insights">
+          <div class="admin-insight-card"><div class="admin-insight-title"><h3>Resolution progress</h3><strong id="adminResolutionRate">0%</strong></div><div class="progress-track"><span id="adminProgressBar"></span></div><p id="adminProgressText" class="muted">No reports submitted yet.</p></div>
+          <div class="admin-insight-card"><div class="admin-insight-title"><h3>Report categories</h3><span class="muted">Overview</span></div><div id="adminCategoryBreakdown" class="category-breakdown"><span class="muted">No category data yet.</span></div></div>
+        </div>
+        <div class="admin-report-head"><div><h3>Citizen reports</h3><p class="muted" id="adminResultCount">All citizen submissions saved in this browser appear here after sign-in.</p></div><div class="admin-report-tools"><input class="field" id="adminSearch" type="search" placeholder="Search name, location, ID..." aria-label="Search citizen reports"><select class="field admin-filter" id="adminStatusFilter" aria-label="Filter reports by status"><option value="all">All statuses</option><option value="Received">Received</option><option value="In review">In review</option><option value="Resolved">Resolved</option></select><select class="field admin-filter" id="adminSort" aria-label="Sort reports"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Citizen name A–Z</option><option value="status">Status</option></select><button class="btn secondary small" id="adminRefreshBtn" type="button">↻ Refresh</button><button class="btn secondary small" id="adminExportBtn" type="button">↓ Export CSV</button></div></div>
+        <div id="adminReportList" class="admin-report-list"></div>
+        <p class="privacy-note">Demo limitation: admin actions and reports are stored only in this browser. A real portal needs a secure server, database, role permissions and audit logs.</p>
+      </section>
     </div>
   </div>
 
